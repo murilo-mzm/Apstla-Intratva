@@ -1720,6 +1720,57 @@ html.gm-on .kb-sel { scroll-margin: 20px 0 110px; }
 /* tile do Perfil */
 .gm-tile.t-cfg .gm-tile-ic { background: linear-gradient(135deg, #5ad19a, #1f8f5f); }
 
+/* ---------- AJUSTES: trilha com molduras, tema dominado em ouro, topo com engrenagem, lição em andamento ---------- */
+/* molduras das lições concluídas na trilha: bronze (1 estrela), prata (2), ouro (3) */
+@property --tl-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.tl-node.done.md { border: 4px solid transparent;
+  background: linear-gradient(var(--mc), var(--mc)) padding-box,
+    conic-gradient(from var(--tl-a), var(--m1), var(--m2), var(--m3), var(--m2), var(--m1), var(--m2), var(--m3), var(--m2), var(--m1)) border-box;
+  animation: tl-shine 5s linear infinite; }
+.tl-node.done.md-b { --m1: #7a3f12; --m2: #c27a3a; --m3: #f6c592; box-shadow: 0 5px 0 #6e3a12, 0 0 10px rgba(194, 122, 58, .45); }
+.tl-node.done.md-s { --m1: #6f7986; --m2: #b9c2ce; --m3: #ffffff; box-shadow: 0 5px 0 #5f6874, 0 0 12px rgba(185, 194, 206, .6); }
+.tl-node.done.md-g { --m1: #94680a; --m2: #e5bc3d; --m3: #fff4c4; box-shadow: 0 5px 0 #8a6109, 0 0 16px rgba(229, 188, 61, .7); animation-duration: 3.2s; }
+.tl-node.done.md:active { box-shadow: 0 2px 0 var(--m1); }
+.tl-node.done.md-g .st { color: #fff4c4; text-shadow: 0 0 6px rgba(255, 220, 120, .9); }
+@keyframes tl-shine { to { --tl-a: 360deg; } }
+
+/* tema dominado (todas as lições com 3 estrelas): a seção da trilha fica em ouro, como na página de lições */
+.tl-mod.gold, .gm-trilha .tl-mod.gold { border: 2px solid #c9a227; background: linear-gradient(115deg, #f7e08a 0%, #d9ac2e 20%, #fff4c4 36%, #caa02a 54%, #f9e597 72%, #c4951e 100%);
+  background-size: 260% 260%; animation: goldshine 7s ease-in-out infinite; box-shadow: 0 0 0 2px #e5bc3d, 0 10px 34px rgba(201, 162, 39, .45);
+  --ink: #2b2100; --muted: #5a4710; --rule: rgba(110, 82, 8, .35); color: #2b2100; }
+.tl-mod.gold .tl-head h3::after { content: "★★★ Tema dominado"; display: block; font: 700 11px var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: #6b4e00; margin-top: 3px; }
+.tl-mod.gold .tl-node:not(.done), .tl-mod.gold .tl-chest, .tl-mod.gold .tl-boss { background: rgba(255, 255, 255, .55); }
+
+/* topo: engrenagem à direita da barra de XP; no celular, só logo + XP em destaque + engrenagem */
+#cfg-btn svg { width: 20px; height: 20px; }
+.lvl-goal { display: none; }
+@media (max-width: 640px) {
+  .top .wrap { gap: 12px; }
+  .top .brand > div, .top .spacer, .top .goal, #snd-btn, #theme-btn, #kb-btn, #sync-btn { display: none !important; }
+  .top .lvl { flex: 1; width: auto; gap: 5px; }
+  .top .lvl-row { font-size: 13px; align-items: baseline; }
+  .top .lvl-row .mono { font-weight: 700; color: var(--ink); }
+  .top .lvl-goal { display: inline; margin-left: auto; font: 600 11.5px var(--f-mono); color: var(--muted); }
+  .top .lvl-goal.ok { color: var(--good); }
+  .top .lvl .bar { height: 11px; border-radius: 8px; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12); }
+  .top .lvl .bar > i { border-radius: 8px; background: linear-gradient(90deg, var(--cover), color-mix(in srgb, var(--cover) 55%, #ffd24a)); }
+  #cfg-btn { width: 38px; height: 38px; }
+}
+
+/* lição em andamento */
+.run-ask .run-bar { height: 10px; border-radius: 8px; background: var(--rule); overflow: hidden; margin: 14px 0 4px; }
+.run-ask .run-bar > i { display: block; height: 100%; background: var(--cover); border-radius: 8px; }
+
+/* ---------- BACKUP ONLINE ---------- */
+.bk-grid > .bk-on { grid-column: 1 / -1; }
+.bk-flds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 14px; margin: 12px 0 4px; }
+.bk-fld { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; font-weight: 650; }
+.bk-fld[hidden] { display: none; }
+.bk-in { width: 100%; min-height: 44px; border: 1.5px solid var(--rule); border-radius: 10px; background: var(--sunk); color: var(--ink); font: 500 16px var(--f-ui, inherit); padding: 8px 12px; }
+.bk-in:focus { outline: none; border-color: var(--cover); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cover) 25%, transparent); }
+.bk-on .row-btns .btn.warn { white-space: normal; }
+.gm-tile.t-on .gm-tile-ic { background: linear-gradient(135deg, #5aa9f0, #2a62c9); }
+
 </style>
 </head>
 <body>
@@ -1800,7 +1851,7 @@ function renderTop(pulse) {
   const pct = hi > lo ? Math.min(100, (xp - lo) / (hi - lo) * 100) : 100;
   const el = document.getElementById("lvl");
   el.title = SUB ? `Nível em ${SUB.name}` : "XP somado de todas as matérias";
-  el.replaceChildren(h("div", { class: "lvl-row" }, h("b", null, LV[i][1]), h("span", { class: "mono" }, `${xp} XP`)),
+  el.replaceChildren(h("div", { class: "lvl-row" }, h("b", null, LV[i][1]), h("span", { class: "mono" }, `${xp} XP`), h("span", { class: "lvl-goal" + (t >= GOAL ? " ok" : "") }, `${Math.min(t, GOAL)}/${GOAL} hoje`)),
     h("div", { class: "bar", role: "progressbar", "aria-label": "Progresso até o próximo nível", "aria-valuenow": Math.round(pct), "aria-valuemin": 0, "aria-valuemax": 100 }, h("i", { style: { width: pct + "%" } })));
   const f = Math.min(1, t / GOAL), C = 2 * Math.PI * 13;
   document.getElementById("goal").innerHTML = `<svg width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="Meta diária: ${t} de ${GOAL} XP"><circle cx="17" cy="17" r="13" fill="none" stroke="var(--rule)" stroke-width="4"/><circle cx="17" cy="17" r="13" fill="none" stroke="${f >= 1 ? "var(--good)" : "var(--cover)"}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 17 17)"/></svg><span class="mono">${t}/${GOAL} hoje${s ? ` · ${s} dia${s > 1 ? "s" : ""}` : ""}${jgFreezeTxt()}</span>`;
@@ -1849,7 +1900,7 @@ function useSubject(id) {
 }
 const modOf = n => MODS.findIndex(m => m.items.some(s => s.n === n));
 const isDone = n => !!(P.les[n] && P.les[n].done);
-const nextLesson = () => SH.find(s => !isDone(s.n)) || null;
+const nextLesson = () => nextIn(SH, P);
 const fmtDate = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) : "";
 
 /* ---------- router ---------- */
@@ -1961,6 +2012,7 @@ function cleanP(raw) {
   if (obj(raw.q)) for (const [k, v] of Object.entries(raw.q)) if (obj(v)) p.q[k] = { n: Math.max(0, +v.n || 0), ok: Math.max(0, +v.ok || 0), last: v.last === 0 || v.last === 1 ? v.last : null };
   if (obj(raw.hl)) for (const [k, v] of Object.entries(raw.hl)) if (Array.isArray(v)) { const l = v.filter(x => obj(x) && num(x.s) && num(x.e) && x.e > x.s && HLC.includes(x.c)).map(x => ({ s: x.s, e: x.e, c: x.c })); if (l.length) p.hl[k] = l; }
   if (obj(raw.qp)) p.qp = Object.assign(defP().qp, raw.qp);
+  if (num(raw.lastN)) p.lastN = raw.lastN; if (num(raw.lastT)) p.lastT = raw.lastT;
   if (obj(raw.rqp)) p.rqp = Object.assign({ n: 10, themes: [], docs: [], years: [], hits: "all", order: "rand" }, raw.rqp);
   return p;
 }
@@ -1993,6 +2045,7 @@ function mergeP(a, b) {
   r.miss = [...a.miss, ...b.miss].filter(m => { const k = m.n + ":" + m.i; if (seen.has(k)) return false; seen.add(k); return true; });
   r.hl = Object.assign({}, b.hl, a.hl);
   r.qp = a.qp; if (a.rqp || b.rqp) r.rqp = a.rqp || b.rqp;
+  { const lw = (b.lastT || 0) > (a.lastT || 0) ? b : a; if (lw.lastN != null) { r.lastN = lw.lastN; r.lastT = lw.lastT || 0; } }
   return r;
 }
 async function saveFile(name, text, onFallback) {
@@ -2097,7 +2150,8 @@ function backupPage() {
         h("div", { class: "row-btns" }, h("button", { class: "btn pri", onclick: () => fileIn.click() }, "Escolher arquivo"), fileIn),
         pasteBox,
         h("div", { class: "row-btns", style: { marginTop: "10px" } }, h("button", { class: "btn", onclick: () => pasteBox.value.trim() ? review(pasteBox.value) : showErr("Cole o texto do backup no campo acima.") }, "Ler texto colado")),
-        impArea)));
+        impArea),
+      typeof onSection === "function" ? onSection() : null));
 }
 
 /* ---------- HOME ---------- */
@@ -2129,7 +2183,7 @@ function home_v1() {
     const unlocked = dn >= Math.max(1, Math.ceil(m.items.length / 2));
     const best = P.mods[mi] || 0;
     const allGold = m.items.every(s => P.les[s.n] && P.les[s.n].stars >= 3);
-    const seal = allGold ? h("span", { class: "seal gold" }, "★★★ Tema dominado") : best >= 80 ? h("span", { class: "seal gold" }, "Selo do tema") : best >= 60 ? h("span", { class: "seal silver" }, `Prova: ${best}%`) : null;
+    const seal = allGold ? h("span", { class: "seal gold" }, "★★★ Tema dominado") : best >= 100 ? h("span", { class: "seal gold" }, "Selo do tema") : best >= 60 ? h("span", { class: "seal silver" }, `Prova: ${best}%`) : null;
     return h("section", { class: "sheet mod" + (allGold ? " gold" : "") },
       h("div", { class: "mod-h" }, h("span", { class: "sw", style: { background: m.color } }), h("h3", null, m.name),
         seal, h("span", { class: "prog" }, `${dn}/${m.items.length}`),
@@ -2201,7 +2255,7 @@ function intro(n) {
     h("ul", { class: "goals" + (st && st.done ? " done" : "") }, L.goals.map(g => h("li", { html: g }))),
     h("div", { class: "meta" }, h("span", { class: "chip" }, `${L.steps.length} passos`), h("span", { class: "chip" }, `${graded} perguntas`), h("span", { class: "chip" }, `~${Math.round(L.steps.length * .7)} min`), st && st.done ? h("span", { class: "chip" }, `${"★".repeat(st.stars)}${"☆".repeat(3 - st.stars)} · ${st.best}% de primeira`) : null),
     h("div", { class: "row-btns" },
-      h("button", { class: "btn pri", onclick: () => play(n) }, st && st.done ? "Refazer a lição" : "Começar a lição"),
+      ...runIntroBtns(n, [h("button", { class: "btn pri", onclick: () => play(n, { fresh: true }) }, st && st.done ? "Refazer a lição" : "Começar a lição")]),
       st && st.done ? h("button", { class: "btn", onclick: () => go("ficha" + n) }, "Ficha completa") : null,
       h("button", { class: "btn ghost", onclick: () => go("") }, "Voltar à apostila")),
     st && st.done ? h("div", { style: { marginTop: "22px" } }, h("div", { class: "macete", html: macete.html }), lessonQBox(n)) :
@@ -2247,12 +2301,16 @@ function keys(bar, optsGetter) {
 function play(n, opts) {
   cleanup();
   opts = opts || {};
+  if (opts.at == null && !opts.run && !opts.fresh && runAsk(n, opts)) return;
+  const RUN = opts.run ? runGet(n) : null;
   const L = LS[n];
   const queue = (L.order || L.steps.map((s, i) => i)).map(i => ({ i, retry: false }));
   let pos = opts.at != null ? Math.max(0, queue.findIndex(q => q.i === opts.at)) : 0, combo = 0, far = pos, dir = 0;
   const partial = opts.at != null;
   const seen = new Set(); for (let j = 0; j < pos; j++) seen.add(j);
   const S = { graded: 0, first: 0, xp0: P.xp };
+  if (RUN) { queue.length = 0; RUN.q.forEach(x => queue.push({ i: x[0], retry: !!x[1] })); pos = RUN.pos; far = Math.max(pos, Math.min(+RUN.far || 0, queue.length - 1)); seen.clear(); RUN.seen.forEach(j => seen.add(j)); S.graded = +RUN.g || 0; S.first = +RUN.f || 0; S.xp0 = P.xp - (+RUN.xp || 0); combo = +RUN.c || 0; }
+  const runSave = () => { if (!partial && !finished) runPut(SID, { n, sig: runSig(L), q: queue.map(x => [x.i, x.retry ? 1 : 0]), pos, far, seen: [...seen], g: S.graded, f: S.first, c: combo, xp: P.xp - S.xp0, t: Date.now() }); };
   const top = h("div", { class: "ptop" });
   const stage = h("div");
   const wrap = h("div", { class: "player" }, top, stage);
@@ -2273,7 +2331,7 @@ function play(n, opts) {
     }));
     top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Sair da lição", onclick: () => go("l" + n) }, "×"), segs, h("span", { class: "combo" }, combo >= 3 ? `${combo} seguidas` : ""));
   }
-  function next() { seen.add(pos); pos++; if (pos > far) far = pos; if (pos >= queue.length) finish(); else draw(); }
+  function next() { seen.add(pos); pos++; if (pos > far) far = pos; if (pos >= queue.length) finish(); else { runSave(); draw(); } }
   function draw() {
     drawTop(); bar.clear(); optsRef = null;
     const q = queue[pos], step = L.steps[q.i], me = pos, review = seen.has(pos);
@@ -2295,7 +2353,7 @@ function play(n, opts) {
           if (firstTry) { queue.push({ i: q.i, retry: true }); if (!P.miss.some(x => x.n === n && x.i === q.i)) P.miss.push({ n, i: q.i }); }
           bar.feedback("no", extraHead || "Ainda não", (explainHtml || "") + (firstTry ? " <i>Ela volta no fim da lição.</i>" : ""));
         }
-        save(); if (gain && !partial) addXP(gain, bar.btn);
+        save(); if (gain && !partial) addXP(gain, bar.btn); runSave();
         drawTop();
         const fcs = ok && typeof fcUnlock === "function" ? fcUnlock(n, q.i) : [];
         bar.set("Continuar", fcs.length ? () => fcReward(fcs, { stage, bar, next, n }) : next); bar.btn.focus();
@@ -2333,7 +2391,8 @@ function play(n, opts) {
     }
     const wasGold = modGold(modOf(n));
     const acc = S.graded ? Math.round(S.first / S.graded * 100) : 100;
-    const stars = acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
+    const errs = S.graded - S.first, stars = errs <= 0 ? 3 : errs === 1 ? 2 : 1;
+    P.lastN = n; P.lastT = Date.now(); runDel(SID, n);
     const prev = P.les[n] || {};
     const firstTime = !prev.done;
     P.les[n] = { done: true, stars: Math.max(prev.stars || 0, stars), best: Math.max(prev.best || 0, acc), date: prev.date || today() };
@@ -2581,13 +2640,13 @@ function prova(mi) {
     bar.clear(); drawTop(); bar.set("Voltar à apostila", () => go(""));
     const pct = Math.round(ok / qs.length * 100);
     const prev = P.mods[mi] || 0; P.mods[mi] = Math.max(prev, pct); save();
-    SFX.play(pct >= 80 ? "win" : "done");
-    if (pct >= 80 && prev < 80) { toast("Selo do tema conquistado!", "gold"); burst(); addXP(30, bar.btn); }
+    SFX.play(pct >= 100 ? "win" : "done");
+    if (pct >= 100 && prev < 100) { toast("Selo do tema conquistado!", "gold"); burst(); addXP(30, bar.btn); }
     stage.replaceChildren(h("div", { class: "sheet done-card step" }, duckEl("done-duck"),
       h("p", { class: "eyebrow" }, m.name),
-      bossEnd(pct >= 80, mi), h("h1", null, pct >= 80 ? "Selo do tema conquistado." : pct >= 60 ? "Quase lá." : "Hora de revisar as lições."),
+      bossEnd(pct >= 100, mi), h("h1", null, pct >= 100 ? "Chefe derrotado: selo do tema conquistado." : pct >= 80 ? "Quase lá." : "Hora de revisar as lições."),
       h("div", { class: "tally" }, h("div", null, h("b", null, `${pct}%`), "nesta prova"), h("div", null, h("b", null, `${Math.max(prev, pct)}%`), "seu recorde")),
-      h("p", { class: "muted" }, "O selo exige 80%. As questões se misturam entre as lições do tema, como na prova de verdade."),
+      h("p", { class: "muted" }, "Para vencer o chefe, acerte todas as questões sem errar nenhuma. Elas se misturam entre as lições do tema, como na prova de verdade."),
       h("div", { class: "row-btns", style: { justifyContent: "center" } }, h("button", { class: "btn pri", onclick: () => prova(mi) }, "Fazer de novo"), h("button", { class: "btn", onclick: () => go("") }, "Voltar à apostila"))));
   }
   draw();
@@ -3745,6 +3804,7 @@ function twType(orig, onEnd) {
   function finish() {
     if (ended) return;
     ended = true; clearTimeout(raf);
+    { const om = orig.querySelectorAll("mark"); clone.querySelectorAll("mark").forEach((m, i) => { const o = om[i]; if (o && m.classList.contains("jg-shown") && o.classList.contains("jg-veil")) { o.classList.remove("jg-veil"); o.classList.add("jg-shown"); o.removeAttribute("role"); o.removeAttribute("tabindex"); o.title = ""; } }); }
     if (clone.isConnected) clone.replaceWith(orig);
     orig.querySelectorAll("mark:not(.hl)").forEach(m => m.classList.add("kp-done"));
     onEnd();
@@ -4032,7 +4092,7 @@ const SYNC = (() => {
   }
   setState(state);
   init();
-  return { text, get state() { return state; }, flush: () => schedule(10) };
+  return { text, get state() { return state; }, flush: () => schedule(10), merge };
 })();
 const syncText = () => SYNC.text();
 
@@ -5677,9 +5737,9 @@ function plPlay(src) {
 
 /* ----- CHEFE DO TEMA (a prova do tema) ----- */
 let BOSS = null;
-function bossStart(mi, n) { const hp = Math.ceil(n * 0.8); BOSS = { mi, n, hp, hpMax: hp, hearts: n - hp + 1, heartsMax: n - hp + 1, ans: 0, hit: 0 }; }
+function bossStart(mi, n) { BOSS = { mi, n, hp: n, hpMax: n, hearts: 1, heartsMax: 1, ans: 0, hit: 0 }; }
 function bossHit(good) { if (!BOSS) return; BOSS.ans++; if (good) BOSS.hp = Math.max(0, BOSS.hp - 1); else BOSS.hearts = Math.max(0, BOSS.hearts - 1); BOSS.hit = good ? 1 : -1; }
-const bossOver = () => !!BOSS && (BOSS.hp <= 0 || BOSS.hearts <= 0);
+const bossOver = () => false;   // AJUSTES: o chefe mostra sempre todas as questões
 function bossPaint(top, mi) {
   if (!BOSS || BOSS.mi !== mi) return;
   const m = MODS[mi], name = m.name.replace(/^\d+\.\s*/, "");
@@ -5688,7 +5748,7 @@ function bossPaint(top, mi) {
   el.style.setProperty("--bc", m.color);
   el.replaceChildren(
     h("span", { class: "boss-av", html: ICO_CROWN }),
-    h("div", { class: "boss-main" }, h("div", { class: "boss-name" }, h("b", null, `Chefe: ${name}`), h("small", null, `${BOSS.hp}/${BOSS.hpMax} de vida`)),
+    h("div", { class: "boss-main" }, h("div", { class: "boss-name" }, h("b", null, `Chefe: ${name}`), h("small", null, BOSS.hearts > 0 ? `${BOSS.hp}/${BOSS.hpMax} de vida` : "Você errou: termine e tente de novo")),
       h("div", { class: "boss-hp" }, Array.from({ length: BOSS.hpMax }, (_, i) => h("i", { class: i < BOSS.hp ? "on" : "" })))),
     h("span", { class: "boss-you", "aria-label": `${BOSS.hearts} corações`, html: Array.from({ length: BOSS.heartsMax }, (_, i) => ICO_HEART(i < BOSS.hearts)).join("") }));
   if (BOSS.hit) { el.classList.remove("b-hit", "b-hurt"); void el.offsetWidth; el.classList.add(BOSS.hit > 0 ? "b-hit" : "b-hurt"); BOSS.hit = 0; }
@@ -5799,23 +5859,23 @@ function trilhaLink() {
     h("button", { class: "btn pri", onclick: () => go("trilha") }, "Abrir a trilha"));
 }
 function trilha_v1() {
-  const j = j3(), nx = nextLesson();
+  const j = j3(), nx = nextLesson(), ln = lastDoneIn(SH, P);
   const wrap = h("div", { class: "tl" });
   let idx = 0;
   MODS.forEach((m, mi) => {
     const dn = m.items.filter(s => isDone(s.n)).length, half = Math.max(1, Math.ceil(m.items.length / 2));
-    const unlocked = dn >= half, best = P.mods[mi] || 0, won = best >= 80;
-    const sec = h("section", { class: "tl-mod", style: { "--mc": m.color } },
+    const unlocked = dn >= half, best = P.mods[mi] || 0, won = best >= 100;
+    const sec = h("section", { class: "tl-mod" + (modGold(mi) ? " gold" : ""), style: { "--mc": m.color } },
       h("div", { class: "tl-head" }, h("span", { class: "sw" }), h("h3", null, m.name.replace(/^\d+\.\s*/, "")), h("span", { class: "muted mono" }, `${dn}/${m.items.length}`)));
     const path = h("div", { class: "tl-path" });
     m.items.forEach((s, i) => {
       const st = P.les[s.n], done = st && st.done, isNext = nx && nx.n === s.n;
       const off = Math.round(Math.sin(idx * 0.9) * 90); idx++;
       path.append(h("div", { class: "tl-row", style: { "--x": off + "px" } },
-        h("button", { class: "tl-node" + (done ? " done" : "") + (isNext ? " next" : ""), onclick: () => go("l" + s.n), "aria-label": `Lição ${s.n}: ${title(s)}${done ? `, ${st.stars} estrelas` : ""}` },
+        h("button", { class: "tl-node" + (done ? " done" + ajMd(st) : "") + (isNext ? " next" : "") + (s.n === ln ? " last" : ""), onclick: () => go("l" + s.n), "aria-label": `Lição ${s.n}: ${title(s)}${done ? `, ${st.stars} estrelas` : ""}` },
           h("span", { class: "nn" }, String(s.n)),
           done ? h("span", { class: "st" }, "★".repeat(st.stars) + "☆".repeat(3 - st.stars)) : null),
-        h("span", { class: "tl-lab" + (isNext ? " next" : "") }, isNext ? h("b", { class: "go" }, "Começar aqui") : null, title(s))));
+        h("span", { class: "tl-lab" + (isNext ? " next" : "") }, isNext ? h("b", { class: "go" }, ajGo()) : null, title(s))));
       if (i === half - 1 && m.items.length > 2) {
         const key = SID + ":" + mi, open = !!j.tch[key], can = dn >= half && !open && typeof jgChest === "function";
         const off2 = Math.round(Math.sin(idx * 0.9) * 90); idx++;
@@ -5943,7 +6003,7 @@ function gmTile(o) {
 }
 const gmSubStats = id => {
   const S = SUBS[id], p = loadP(id), done = S.sheets.filter(s => p.les[s.n] && p.les[s.n].done).length;
-  return { S, p, done, pct: Math.round(done / S.sheets.length * 100), nx: S.sheets.find(s => !(p.les[s.n] && p.les[s.n].done)) || null, lv: S.levels[lvlIn(S.levels, p.xp)][1] };
+  return { S, p, done, pct: Math.round(done / S.sheets.length * 100), nx: nextIn(S.sheets, p), lv: S.levels[lvlIn(S.levels, p.xp)][1] };
 };
 function gmTarget() { const s = typeof jg === "function" ? jg().last : gmMem().target; return SUBS[s] ? s : ORDER[0]; }
 function gmSetTarget(s) { if (typeof jg === "function") { const j = jg(); j.last = s; jgSave(); } else gmSet("target", s); }
@@ -6087,6 +6147,7 @@ function gmPerfil() {
   if (typeof CARDS === "function") { const own = Object.keys(sr().cards).length; rows.push(gmTile({ cls: "t-cd", ico: GMI.cards, title: "Coleção de cartas", sub: `${own} de ${CARDS().length} cartas`, on: () => { location.hash = "colecao"; } })); }
   rows.unshift(gmTile({ cls: "t-cfg", ico: GMI.gear, title: "Configurações", sub: "Som, vibração, tema, texto, metas e atalhos", on: () => { location.hash = "config"; } }));
   rows.push(gmTile({ cls: "t-nt", ico: GMI.note, title: "Notas favoritas", sub: "As notas adesivas que você marcou", on: () => { location.hash = "notas"; } }));
+  { const ot = typeof onTile === "function" && onTile(); if (ot) rows.unshift(ot); }
   rows.push(gmTile({ cls: "t-bk", ico: GMI.save, title: "Backup do progresso", sub: lastBackupText(), on: () => { location.hash = "backup"; } }));
   return [gmTitle("Perfil", "XP somado de todas as matérias"), card, h("div", { class: "gm-stats" }, stats), h("div", { class: "gm-tiles g1" }, rows), installSlot(),
     h("p", { class: "gm-foot muted" }, h("span", { class: "sync-line" }, syncText()))];
@@ -6103,29 +6164,29 @@ function home() {
     h("div", { class: "gm-head-tx" }, h("b", null, SUB.name), h("small", null, `${done}/${SH.length} lições · ${LV[lvl(P.xp)][1]}`)),
     h("span", { class: "gm-ring sm", style: { "--p": Math.round(done / SH.length * 100) }, "aria-hidden": "true" }, h("b", null, gmMark(SID))));
   gmShell("sub:" + SID, [
-    { id: "trilha", label: "Trilha", ico: GMI.route, build: () => [gmTrail()], after: pane => { const nn = pane.querySelector(".tl-node.next"); if (nn) pane.scrollTop += nn.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.clientHeight / 2 + 40; } },
+    { id: "trilha", label: "Trilha", ico: GMI.route, build: () => [gmTrail()], after: pane => ajTrailScroll(pane) },
     { id: "licoes", label: "Lições", ico: GMI.book, build: () => [next, ...pick(".card-head, .sheet.mod")] },
     { id: "questoes", label: "Questões", ico: GMI.target, build: () => [gmTitle("Questões", SUB.name), ...pick(".qbanner")] },
     { id: "progresso", label: "Progresso", ico: GMI.chart, build: () => [gmTitle("Progresso", SUB.name), minis ? h("section", { class: "sheet gm-minis" }, minis) : null, ...pick(".curve, .extras")] }], head);
 }
 function trilha() { gmSet("sub:" + SID, 0); home(); }
 function gmTrail() {
-  const j = typeof j3 === "function" ? j3() : { tch: {} }, nx = nextLesson();
+  const j = typeof j3 === "function" ? j3() : { tch: {} }, nx = nextLesson(), ln = lastDoneIn(SH, P);
   const wrap = h("div", { class: "tl" });
   let idx = 0;
   MODS.forEach((m, mi) => {
     const dn = m.items.filter(s => isDone(s.n)).length, half = Math.max(1, Math.ceil(m.items.length / 2));
-    const unlocked = dn >= half, best = P.mods[mi] || 0, won = best >= 80;
-    const sec = h("section", { class: "tl-mod", style: { "--mc": m.color } },
+    const unlocked = dn >= half, best = P.mods[mi] || 0, won = best >= 100;
+    const sec = h("section", { class: "tl-mod" + (modGold(mi) ? " gold" : ""), style: { "--mc": m.color } },
       h("div", { class: "tl-head" }, h("span", { class: "sw" }), h("h3", null, m.name.replace(/^\d+\.\s*/, "")), h("span", { class: "muted mono" }, `${dn}/${m.items.length}`)));
     const path = h("div", { class: "tl-path" });
     const row = (...kids) => { const off = Math.round(Math.sin(idx * 0.9) * 90); idx++; return h("div", { class: "tl-row", style: { "--x": off + "px" } }, ...kids); };
     m.items.forEach((s, i) => {
       const st = P.les[s.n], dn1 = st && st.done, isNext = nx && nx.n === s.n;
       path.append(row(
-        h("button", { class: "tl-node" + (dn1 ? " done" : "") + (isNext ? " next" : ""), onclick: () => go("l" + s.n), "aria-label": `Lição ${s.n}: ${title(s)}${dn1 ? `, ${st.stars} estrelas` : ""}` },
+        h("button", { class: "tl-node" + (dn1 ? " done" + ajMd(st) : "") + (isNext ? " next" : "") + (s.n === ln ? " last" : ""), onclick: () => go("l" + s.n), "aria-label": `Lição ${s.n}: ${title(s)}${dn1 ? `, ${st.stars} estrelas` : ""}` },
           h("span", { class: "nn" }, String(s.n)), dn1 ? h("span", { class: "st" }, "★".repeat(st.stars) + "☆".repeat(3 - st.stars)) : null),
-        h("span", { class: "tl-lab" + (isNext ? " next" : "") }, isNext ? h("b", { class: "go" }, "Começar aqui") : null, title(s))));
+        h("span", { class: "tl-lab" + (isNext ? " next" : "") }, isNext ? h("b", { class: "go" }, ajGo()) : null, title(s))));
       if (i === half - 1 && m.items.length > 2 && typeof jgChest === "function" && typeof j3 === "function") {
         const key = SID + ":" + mi, open = !!j.tch[key], can = dn >= half && !open;
         const node = h("button", { class: "tl-chest" + (open ? " open" : can ? " ready" : ""), disabled: !can || null, "aria-label": open ? "Baú do tema já aberto" : can ? "Abrir o baú do tema" : "Baú do tema: conclua metade das lições", html: ICO_BOX });
@@ -6867,7 +6928,8 @@ function cfgKeys() {
 function cfgPage() {
   document.getElementById("brand-sub").textContent = "Configurações";
   CLEAN.push(() => { if (cfgCapOff) cfgCapOff(); if (typeof brandSub === "function") brandSub(); });
-  const back = () => { if (typeof gmSet === "function") gmSet("menu", 3); goMenu(); };
+  const fromGear = !!window.AJ_CFGBACK;
+  const back = () => { if (typeof ajCfgBack === "function" && ajCfgBack()) return; if (typeof gmSet === "function") gmSet("menu", 3); goMenu(); };
   const touch = matchMedia("(pointer: coarse)").matches;
   const theme = (() => { try { const t = localStorage.getItem(THEME_KEY); return t === "dark" || t === "auto" ? t : "light"; } catch (e) { return "light"; } })();
   const sndSw = cfgSwitch(SFX.on, "Efeitos sonoros", v => { SFX.set(v); paintSnd(); if (v) SFX.play("toggle"); });
@@ -6894,13 +6956,18 @@ function cfgPage() {
     : null;
   mount(
     h("section", { class: "menu-hero cfg-hero" },
-      h("p", { class: "back-link" }, h("button", { class: "link", onclick: back }, "← Perfil")),
+      h("p", { class: "back-link" }, h("button", { class: "link", onclick: back }, fromGear ? "← Voltar" : "← Perfil")),
       h("p", { class: "eyebrow" }, "Perfil"),
       h("h1", null, "Configurações"),
-      h("p", { class: "lede" }, "Ajuste o som, a vibração, a aparência, a leitura e os atalhos. Tudo fica salvo só neste aparelho e vale na hora.")),
+      h("p", { class: "lede" }, "Ajuste o tema, o som, a vibração, a leitura e os atalhos. Tudo fica salvo só neste aparelho e vale na hora.")),
     h("div", { class: "cfg-grid" },
+      cfgCard(CFG_ICO.eye, "Aparência",
+        cfgRow("Tema", "Automático segue o claro/escuro do aparelho.", cfgSeg([["light", "Claro"], ["dark", "Escuro"], ["auto", "Automático"]], theme, "Tema", v => {
+          document.documentElement.dataset.theme = v; try { localStorage.setItem(THEME_KEY, v); } catch (e) {} paintThemeBtn(); paintThemeColor(); }), "cfg-wide"),
+        cfgRow("Tamanho do texto das lições", null, cfgSeg([[90, "Menor"], [100, "Normal"], [115, "Grande"], [130, "Enorme"]], CFG.fs, "Tamanho do texto das lições", v => { cfgSet("fs", v); fsPrev.style.zoom = v / 100; }), "cfg-wide"),
+        fsPrev),
       cfgCard(CFG_ICO.snd, "Som",
-        cfgRow("Efeitos sonoros", "O mesmo botão de som do topo.", sndSw),
+        cfgRow("Efeitos sonoros", "Liga e desliga todos os sons do site.", sndSw),
         cfgRow("Volume", null, cfgSlider(CFG.vol, "Volume", v => v ? v + "%" : "Mudo", v => { CFG.vol = v; cfgApply(); }, v => { cfgSet("vol", v); if (!SFX.on && v) { SFX.set(true); paintSnd(); sndSw.setAttribute("aria-checked", "true"); } SFX.play("ok"); }), "cfg-wide"),
         cfgRow("Clique nos botões", "O estalinho de cada toque.", cfgSwitch(CFG.clickSnd, "Clique nos botões", v => { cfgSet("clickSnd", v); if (v) SFX.play("click"); })),
         cfgRow("Digitação do texto", "O som das letras surgindo nas lições.", cfgSwitch(CFG.typeSnd, "Digitação do texto", v => { cfgSet("typeSnd", v); if (v) SFX.play("key"); }))),
@@ -6914,14 +6981,9 @@ function cfgPage() {
         touch ? h("p", { class: "cfg-note" }, "Ao arrastar, o celular vibra como num acerto, com a força escolhida. Em zero, toda a vibração fica desligada, inclusive a dos toques.") : null,
         h("div", { class: "row-btns" }, h("button", { class: "btn", type: "button", onclick: () => hapt("win") }, "Testar a vibração")),
         h("p", { class: "cfg-note" }, "No iPhone, o navegador só deixa um toque de intensidade fixa: ali a opção apenas liga (acima de zero) ou desliga.")),
-      cfgCard(CFG_ICO.eye, "Aparência",
-        cfgRow("Tema", "Automático segue o claro/escuro do aparelho.", cfgSeg([["light", "Claro"], ["dark", "Escuro"], ["auto", "Automático"]], theme, "Tema", v => {
-          document.documentElement.dataset.theme = v; try { localStorage.setItem(THEME_KEY, v); } catch (e) {} paintThemeBtn(); paintThemeColor(); }), "cfg-wide"),
-        cfgRow("Tamanho do texto das lições", null, cfgSeg([[90, "Menor"], [100, "Normal"], [115, "Grande"], [130, "Enorme"]], CFG.fs, "Tamanho do texto das lições", v => { cfgSet("fs", v); fsPrev.style.zoom = v / 100; }), "cfg-wide"),
-        fsPrev),
       cfgCard(CFG_ICO.read, "Leitura e metas",
         cfgRow("Velocidade do texto", "Como o texto das lições aparece a cada toque.", cfgSeg([["lenta", "Lenta"], ["normal", "Normal"], ["rapida", "Rápida"], ["inst", "De uma vez"]], CFG.tw, "Velocidade do texto", v => cfgSet("tw", v)), "cfg-wide"),
-        cfgRow("Meta diária de XP", "O anel do topo enche quando você chega nela.", cfgSeg([[30, "30"], [60, "60"], [100, "100"], [150, "150"]], CFG.goal, "Meta diária de XP", v => { cfgSet("goal", v); renderTop(); }), "cfg-wide")),
+        cfgRow("Meta diária de XP", "O marcador do topo enche quando você chega nela.", cfgSeg([[30, "30"], [60, "60"], [100, "100"], [150, "150"]], CFG.goal, "Meta diária de XP", v => { cfgSet("goal", v); renderTop(); }), "cfg-wide")),
       cfgCard(CFG_ICO.move, "Movimento",
         cfgRow("Reduzir animações", SYS_RM ? "O seu aparelho já pede menos movimento (nas configurações de acessibilidade dele), então elas já estão reduzidas." : "Tira os balanços, brilhos, confetes e deslizes.", (() => { const b = cfgSwitch(CFG.motion || SYS_RM, "Reduzir animações", v => cfgSet("motion", v)); if (SYS_RM) b.disabled = true; return b; })()),
         cfgRow("Deslizar ao tocar nas abas", "Desligado, tocar num ícone da barra de baixo troca a aba na hora. Arrastar para os lados sempre desliza.", cfgSwitch(CFG.tabAnim, "Deslizar ao tocar nas abas", v => cfgSet("tabAnim", v)))),
@@ -6944,6 +7006,313 @@ function jgCheckCard(sent, ans, dis, anchor) {
   card.append(row, h("p", { class: "muted jg-hint" }, "Bônus opcional: não conta como erro na lição."));
   anchor.after(card);
 }
+/* ---------- AJUSTES (só entra com AJUSTES = True no refactor_multimateria.py) ----------
+   - Próxima lição = a seguinte à última concluída (P.lastN); só volta ao começo da trilha quando a última feita é a última.
+   - Trilha: rola até o tema da última lição feita; moldura bronze/prata/ouro por estrelas; tema dominado em ouro.
+   - Lição em andamento salva a cada passo (uma por matéria, em localStorage "apostila.run", fora da nuvem):
+     ao entrar de novo, "Continuar" ou "Recomeçar".
+   - Botão de engrenagem no topo (vai para #config). */
+
+/* ----- última lição feita e a próxima ----- */
+function lastDoneIn(sheets, p) {
+  const ok = n => !!(p.les[n] && p.les[n].done);
+  if (p.lastN != null && ok(p.lastN) && sheets.some(s => s.n === p.lastN)) return p.lastN;
+  let b = null;   // progresso antigo, sem lastN: a concluída mais recente (no mesmo dia, a mais adiante na trilha)
+  sheets.forEach(s => { const st = p.les[s.n]; if (st && st.done && (b == null || (st.date || "") >= (p.les[b].date || ""))) b = s.n; });
+  return b;
+}
+function nextIn(sheets, p) {
+  const open = s => !(p.les[s.n] && p.les[s.n].done), ln = lastDoneIn(sheets, p);
+  const i = ln == null ? -1 : sheets.findIndex(s => s.n === ln);
+  return (i >= 0 && sheets.slice(i + 1).find(open)) || sheets.find(open) || null;
+}
+
+/* ----- trilha: rolar até o tema da última lição feita (sem esconder a próxima) ----- */
+function ajTrailScroll(pane) {
+  const last = pane.querySelector(".tl-node.last"), nn = pane.querySelector(".tl-node.next");
+  const sec = (last || nn) && (last || nn).closest(".tl-mod");
+  if (!sec) return;
+  const pr = pane.getBoundingClientRect();
+  let y = sec.getBoundingClientRect().top - pr.top - 10;
+  if (nn) {
+    const nb = nn.getBoundingClientRect().bottom - pr.top;
+    if (nb - y > pane.clientHeight - 90) y = nb - pane.clientHeight + 130;   // a próxima ficaria abaixo da tela
+  }
+  pane.scrollTop += Math.max(0, y);
+}
+
+/* ----- moldura da lição na trilha, pelas estrelas ----- */
+const ajMd = st => st && st.done ? " md md-" + (st.stars >= 3 ? "g" : st.stars === 2 ? "s" : "b") : "";
+const ajGo = () => SH.some(x => isDone(x.n)) ? "Continue aqui" : "Comece aqui";
+
+/* ----- Configurações aberta pela engrenagem: "← Voltar" leva de volta para onde estava ----- */
+function ajCfgBack() { if (!window.AJ_CFGBACK) return false; window.AJ_CFGBACK = false; history.back(); return true; }
+addEventListener("hashchange", () => { if (location.hash.slice(1) !== "config") window.AJ_CFGBACK = false; });
+
+/* ----- lição em andamento ----- */
+const RUN_K = "apostila.run";
+function runAll() { try { const r = JSON.parse(localStorage.getItem(RUN_K)); return r && typeof r === "object" ? r : {}; } catch (e) { return {}; } }
+function runPut(sid, st) { const a = runAll(); a[sid] = st; try { localStorage.setItem(RUN_K, JSON.stringify(a)); } catch (e) {} }
+function runDel(sid, n) { const a = runAll(); if (a[sid] && (n == null || a[sid].n === n)) { delete a[sid]; try { localStorage.setItem(RUN_K, JSON.stringify(a)); } catch (e) {} } }
+const runSig = L => (L.order || L.steps.map((s, i) => i)).join(",") + "/" + L.steps.length;
+function runGet(n) {
+  const r = runAll()[SID];
+  if (!r || r.n !== n || !LS[n] || r.sig !== runSig(LS[n])) return null;
+  if (!Array.isArray(r.q) || !Array.isArray(r.seen) || !(r.pos > 0) || r.pos >= r.q.length) return null;
+  if (r.q.some(x => !Array.isArray(x) || !LS[n].steps[x[0]])) return null;
+  return r;
+}
+function runAsk(n, opts) {
+  const r = runGet(n);
+  if (!r) return false;
+  const total = r.q.length, pct = Math.round(r.pos / total * 100);
+  mount(h("div", { class: "sheet intro run-ask" },
+    h("p", { class: "eyebrow" }, "Lição em andamento"),
+    h("h1", null, title(byN[n])),
+    h("p", { class: "muted" }, `Você parou no passo ${r.pos + 1} de ${total}` + (r.g ? ` · ${r.f} de ${r.g} acertos de primeira.` : ".")),
+    h("div", { class: "run-bar", role: "progressbar", "aria-label": "Quanto da lição já foi feito", "aria-valuenow": pct, "aria-valuemin": 0, "aria-valuemax": 100 }, h("i", { style: { width: pct + "%" } })),
+    h("div", { class: "row-btns" },
+      h("button", { class: "btn pri", type: "button", onclick: () => play(n, Object.assign({}, opts, { run: true })) }, "Continuar"),
+      h("button", { class: "btn", type: "button", onclick: () => { runDel(SID, n); play(n, Object.assign({}, opts, { fresh: true })); } }, "Recomeçar"),
+      h("button", { class: "btn ghost", type: "button", onclick: () => go("") }, "Voltar"))));
+  const b = document.querySelector(".run-ask .btn.pri"); if (b) b.focus({ preventScroll: true });
+  return true;
+}
+/* botões da abertura da lição (intro) quando há progresso salvo */
+function runIntroBtns(n, fallback) {
+  const r = runGet(n);
+  if (!r) return fallback;
+  return [h("button", { class: "btn pri", onclick: () => play(n, { run: true }) }, `Continuar do passo ${r.pos + 1}`),
+    h("button", { class: "btn", onclick: () => { runDel(SID, n); play(n, { fresh: true }); } }, "Recomeçar")];
+}
+
+/* ----- engrenagem no topo ----- */
+{
+  const lv = document.getElementById("lvl");
+  if (lv && !document.getElementById("cfg-btn")) {
+    const b = h("button", { class: "icon-btn", id: "cfg-btn", type: "button", "aria-label": "Configurações", title: "Configurações", html: (typeof GMI !== "undefined" && GMI.gear) || "⚙" });
+    b.addEventListener("click", () => { if (location.hash.slice(1) === "config") return; window.AJ_CFGBACK = true; location.hash = "config"; });
+    lv.after(b);
+  }
+}
+
+/* ---------- BACKUP ONLINE (só entra com ONLINE = True no refactor_multimateria.py) ----------
+   Save com nome + chave num Cloudflare Worker (backup_online/worker.js); endereço em backup_online/url.txt.
+   Tudo é cifrado no aparelho: PBKDF2(chave, nome) → chave AES-GCM + token. O servidor guarda só o hash do nome,
+   o hash do token e o progresso cifrado. O save leva todas as chaves "apostila.v1.*" (as mesmas da nuvem do claude.ai).
+   Vínculo do aparelho em localStorage "apostila.online" (fora do save e fora da nuvem do claude.ai).
+   Sincronizar = mescla os dois lados com as regras da sincronização do claude.ai (fica o melhor de cada lição,
+   questão, prova etc.) e grava o resultado nos dois: nada se perde, nem do aparelho nem do save. */
+const ON_URL = "".replace(/\/+$/, "");
+const ON_K = "apostila.online", ON_PRE = "apostila.v1.", ON_APP = "apostila-online";
+const onHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+const onB64 = b => { const u = new Uint8Array(b); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+const onUnB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const onName = s => String(s || "").normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+function onLink() { try { const l = JSON.parse(localStorage.getItem(ON_K)); return l && /^[0-9a-f]{64}$/.test(l.id) && /^[0-9a-f]{128}$/.test(l.k) ? l : null; } catch (e) { return null; } }
+function onSetLink(l) { try { l ? localStorage.setItem(ON_K, JSON.stringify(l)) : localStorage.removeItem(ON_K); } catch (e) {} }
+function onAgo(t) {
+  if (!t) return "ainda não sincronizado";
+  const m = Math.round((Date.now() - t) / 6e4);
+  return m < 1 ? "sincronizado agora" : m < 60 ? `sincronizado há ${m} min` : m < 1440 ? `sincronizado há ${Math.round(m / 60)} h` : `sincronizado em ${fmtFull(new Date(t).toISOString())}`;
+}
+function onErr(msg, code) { const e = new Error(msg); e.code = code; return e; }
+
+async function onDerive(name, key) {
+  if (!(window.crypto && crypto.subtle)) throw onErr("Este navegador não tem a criptografia necessária para o backup online.");
+  const enc = new TextEncoder(), n = onName(name);
+  const base = await crypto.subtle.importKey("raw", enc.encode(key), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode("apostila-online:v1:" + n), iterations: 200000 }, base, 512);
+  return { name: n, id: onHex(await crypto.subtle.digest("SHA-256", enc.encode("apostila-online:id:" + n))), k: onHex(bits) };
+}
+const onAes = l => crypto.subtle.importKey("raw", new Uint8Array(l.k.slice(0, 64).match(/../g).map(x => parseInt(x, 16))), "AES-GCM", false, ["encrypt", "decrypt"]);
+async function onReq(l, method, body) {
+  let r;
+  try {
+    r = await fetch(ON_URL + "/s/" + l.id, { method, cache: "no-store", body: body ? JSON.stringify(body) : undefined,
+      headers: Object.assign({ Authorization: "Bearer " + l.k.slice(64) }, body ? { "Content-Type": "application/json" } : {}) });
+  } catch (e) {
+    throw onErr(window.claude ? "O claude.ai não deixa a apostila falar com o servidor do backup online. Aqui o progresso já sincroniza sozinho pela sua conta; use o backup online na versão do GitHub ou no arquivo baixado."
+      : "Sem conexão com o servidor do backup online. Confira a internet e tente de novo.", "net");
+  }
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (r.ok) return j || {};
+  throw onErr(r.status === 403 ? "A chave não confere com esse nome. Se for um save novo, esse nome já está em uso: escolha outro."
+    : r.status === 404 ? "Não achei nenhum save com esse nome." : r.status === 413 ? "O progresso ficou grande demais para o backup online."
+    : `O servidor do backup online recusou o pedido (erro ${r.status}). Tente de novo mais tarde.`, r.status);
+}
+function onSnap() { const keys = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(ON_PRE)) keys[k] = localStorage.getItem(k); } return keys; }
+async function onSeal(l, keys) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await onAes(l), new TextEncoder().encode(JSON.stringify({ app: ON_APP, v: 1, t: Date.now(), keys })));
+  return { iv: onB64(iv), d: onB64(ct) };
+}
+async function onOpen(l, rec) {
+  let s;
+  try { s = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: onUnB64(rec.iv) }, await onAes(l), onUnB64(rec.d)))); }
+  catch (e) { throw onErr("Não consegui abrir o save: a chave não confere."); }
+  if (!s || s.app !== ON_APP || !s.keys || typeof s.keys !== "object") throw onErr("O save online está num formato que esta versão da apostila não conhece.");
+  return s;
+}
+/* mescla chave a chave; o que só existe de um lado entra como está */
+function onMerge(a, b) {
+  const out = {};
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (!k.startsWith(ON_PRE)) continue;
+    const x = a[k], y = b[k];
+    out[k] = x == null ? y : y == null || x === y ? x : SYNC.merge(k, x, y);
+  }
+  return out;
+}
+/* busca o save, mescla com o aparelho, sobe se o save mudou e grava no aparelho o que mudou. */
+async function onSync(l, create, rec0, tries = 0) {
+  const local = onSnap();
+  let rec = rec0 || null;
+  if (!rec) { try { rec = await onReq(l, "GET"); } catch (e) { if (e.code !== 404 || !create) throw e; } }
+  const remote = rec ? (await onOpen(l, rec)).keys : null;
+  const merged = remote ? onMerge(local, remote) : local;
+  const up = !remote || Object.keys(merged).some(k => merged[k] !== remote[k]);
+  let res = { rev: rec ? rec.rev : 0, t: rec ? rec.t : 0 };
+  if (up) {
+    if (!Object.keys(merged).length) throw onErr("Ainda não há progresso neste aparelho para salvar.");
+    try { res = await onReq(l, "PUT", Object.assign({ rev: rec ? rec.rev : 0 }, await onSeal(l, merged))); }
+    catch (e) { if (e.code === 409 && tries < 2) return onSync(l, create, null, tries + 1); throw e; }
+  }
+  let down = 0;
+  for (const [k, v] of Object.entries(merged)) if (v !== local[k]) {
+    try { localStorage.setItem(k, v); down++; } catch (e) { throw onErr("Sem espaço neste navegador para receber todo o progresso do save."); }
+  }
+  onSetLink({ name: l.name, id: l.id, k: l.k, rev: res.rev, t: Date.now() });
+  return { up, down, created: !rec };
+}
+/* depois de gravar progresso novo, recarrega para todas as telas lerem do zero */
+function onReload(msg) { try { sessionStorage.setItem("apostila.onmsg", msg); } catch (e) {} location.reload(); }
+{ let m = null; try { m = sessionStorage.getItem("apostila.onmsg"); sessionStorage.removeItem("apostila.onmsg"); } catch (e) {} if (m) setTimeout(() => { toast(m, "gold"); SFX.play("goal", .4); }, 700); }
+
+let ON_BUSY = false;
+async function onSyncNow(setMsg) {
+  const l = onLink();
+  if (!l || ON_BUSY) return;
+  ON_BUSY = true; setMsg("Sincronizando…");
+  try {
+    const r = await onSync(l, true);
+    const txt = r.created ? `O save "${l.name}" não existia mais no servidor; ele foi criado de novo com o progresso deste aparelho.`
+      : r.down ? "Sincronizado: o progresso do save foi juntado ao deste aparelho." : r.up ? "Sincronizado: o save online foi atualizado com o progresso deste aparelho." : "Sincronizado: este aparelho e o save já estavam iguais.";
+    if (r.down) return onReload(txt);
+    setMsg(onAgo(Date.now())); toast(txt, "gold"); SFX.play("goal", .4);
+  } catch (e) { setMsg(e.message); toast(e.message); SFX.play("no"); }
+  finally { ON_BUSY = false; }
+}
+
+/* ----- botão do Perfil (só aparece com um save vinculado) ----- */
+const ON_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H8a5 5 0 1 1 .9-9.92A6 6 0 0 1 20.5 11a4 4 0 0 1-3 8z"/><path d="M10 12.5a2.5 2.5 0 0 1 4.3-1.2l.7.7"/><path d="M15 10v2h-2"/><path d="M14 15.5a2.5 2.5 0 0 1-4.3 1.2l-.7-.7"/><path d="M9 18v-2h2"/></svg>';
+function onTile() {
+  const l = ON_URL && onLink();
+  if (!l) return null;
+  const t = gmTile({ cls: "t-on", ico: ON_ICO, title: "Sincronizar", sub: `Save "${l.name}" · ${onAgo(l.t)}`, on: () => onSyncNow(msg => { const s = t.querySelector("small"); if (s) s.textContent = `Save "${l.name}" · ${msg}`; }) });
+  return t;
+}
+
+/* ----- seção da tela de Backup ----- */
+function onSection() {
+  if (!ON_URL) return null;
+  const sec = h("section", { class: "sheet bk bk-on" });
+  const status = h("div", { "aria-live": "polite" });
+  const say = (kind, msg) => status.replaceChildren(msg ? h("div", { class: "bk-msg " + kind }, msg) : "");
+  function paint() {
+    const l = onLink();
+    status.replaceChildren();
+    if (l) {
+      const when = h("p", { class: "muted" }, onAgo(l.t) + ".");
+      let delArmed = false;
+      const delBtn = h("button", { class: "btn ghost", type: "button" }, "Apagar o save online");
+      delBtn.addEventListener("click", async () => {
+        if (!delArmed) { delArmed = true; delBtn.textContent = "Toque de novo: apagar do servidor"; delBtn.className = "btn warn"; setTimeout(() => { if (delArmed) { delArmed = false; delBtn.textContent = "Apagar o save online"; delBtn.className = "btn ghost"; } }, 4000); return; }
+        delArmed = false; delBtn.disabled = true;
+        try { await onReq(l, "DELETE"); onSetLink(null); paint(); say("ok", `Save "${l.name}" apagado do servidor. O progresso deste aparelho continua aqui.`); }
+        catch (e) { delBtn.disabled = false; say("no", e.message); }
+      });
+      sec.replaceChildren(h("h2", null, "Backup online"),
+        h("p", null, "Este aparelho está vinculado ao save ", h("b", null, `"${l.name}"`), ". O botão Sincronizar (aqui e no Perfil) junta o progresso deste aparelho com o do save e deixa os dois iguais."),
+        when,
+        h("div", { class: "row-btns" },
+          h("button", { class: "btn pri", type: "button", onclick: () => onSyncNow(m => { when.textContent = m; }) }, "Sincronizar agora"),
+          h("button", { class: "btn", type: "button", onclick: () => { onSetLink(null); paint(); say("ok", "Aparelho desvinculado. O save continua no servidor; para vincular de novo, use o nome e a chave."); } }, "Desvincular este aparelho"),
+          delBtn),
+        status);
+      return;
+    }
+    const nameIn = h("input", { class: "bk-in", type: "text", maxlength: 40, autocomplete: "username", autocapitalize: "none", spellcheck: "false", placeholder: "ex.: meus-estudos" });
+    const keyIn = h("input", { class: "bk-in", type: "password", maxlength: 100, autocomplete: "current-password" });
+    const key2In = h("input", { class: "bk-in", type: "password", maxlength: 100, autocomplete: "new-password" });
+    const key2Row = h("label", { class: "bk-fld", hidden: true }, h("span", null, "Repita a chave"), key2In);
+    const saveBtn = h("button", { class: "btn pri", type: "button" }, "Salvar online");
+    const impBtn = h("button", { class: "btn", type: "button" }, "Importar save");
+    const busy = on => { saveBtn.disabled = impBtn.disabled = on; };
+    function check() {
+      const n = onName(nameIn.value), k = keyIn.value;
+      if (n.length < 3) { say("no", "Escolha um nome com pelo menos 3 letras."); nameIn.focus(); return null; }
+      if (k.length < 6) { say("no", "A chave precisa ter pelo menos 6 caracteres."); keyIn.focus(); return null; }
+      return { n, k };
+    }
+    saveBtn.addEventListener("click", async () => {
+      const v = check(); if (!v) return;
+      busy(true); say("ok", "Preparando a chave…");
+      try {
+        const l = await onDerive(v.n, v.k);
+        let rec = null;
+        try { rec = await onReq(l, "GET"); } catch (e) { if (e.code !== 404) throw e; }
+        if (!rec) {
+          if (key2Row.hidden) { key2Row.hidden = false; key2In.focus(); busy(false); return say("ok", `Ainda não existe um save "${v.n}". Repita a chave para criá-lo. Guarde o nome e a chave: sem a chave, não há como recuperar o save.`); }
+          if (key2In.value !== v.k) { busy(false); key2In.focus(); return say("no", "As duas chaves não são iguais."); }
+        }
+        say("ok", rec ? "Esse save já existe: juntando com o progresso deste aparelho…" : "Criando o save…");
+        const r = await onSync(l, true, rec);
+        const txt = r.created ? `Save "${v.n}" criado. Em outro aparelho, use "Importar save" com o mesmo nome e chave.` : `Save "${v.n}" atualizado e vinculado a este aparelho.`;
+        if (r.down) return onReload(txt);
+        paint(); say("ok", txt); toast(txt, "gold"); SFX.play("goal", .4);
+      } catch (e) { busy(false); say("no", e.message); }
+    });
+    impBtn.addEventListener("click", async () => {
+      const v = check(); if (!v) return;
+      busy(true); say("ok", "Procurando o save…");
+      try {
+        const l = await onDerive(v.n, v.k);
+        const rec = await onReq(l, "GET");
+        const snap = await onOpen(l, rec), rk = snap.keys;
+        const rp = id => { try { return rk[ON_PRE + id] ? cleanP(JSON.parse(rk[ON_PRE + id])) : null; } catch (e) { return null; } };
+        const go = h("button", { class: "btn pri", type: "button" }, "Importar e vincular");
+        go.addEventListener("click", async () => {
+          go.disabled = true;
+          try {
+            const r = await onSync(l, false, rec);
+            const txt = `Save "${v.n}" importado: o progresso foi juntado ao deste aparelho. Use Sincronizar no Perfil para manter os dois iguais.`;
+            if (r.down) return onReload(txt);
+            paint(); say("ok", txt); toast(txt, "gold");
+          } catch (e) { go.disabled = false; say("no", e.message); }
+        });
+        status.replaceChildren(
+          h("div", { class: "bk-msg ok" }, `Save "${v.n}" encontrado (última gravação em ${fmtFull(new Date(rec.t).toISOString())}). Confira antes de importar:`),
+          h("div", { class: "bk-tw" }, h("table", null,
+            h("tr", null, h("th", null, "Matéria"), h("th", null, "Neste aparelho"), h("th", null, "No save online")),
+            ORDER.map(id => { const p = rp(id); return h("tr", null, h("td", null, SUBS[id].name), h("td", null, sumText(id, loadP(id))), h("td", null, p ? sumText(id, p) : "sem progresso")); }))),
+          h("p", { class: "muted" }, "Os dois progressos são juntados: fica o melhor de cada lição, questão e prova. Nada deste aparelho se perde."),
+          h("div", { class: "row-btns" }, go, h("button", { class: "btn ghost", type: "button", onclick: () => { status.replaceChildren(); busy(false); } }, "Cancelar")));
+      } catch (e) { busy(false); say("no", e.code === 403 ? "A chave não confere com esse save. Confira o nome e a chave." : e.message); }
+    });
+    sec.replaceChildren(h("h2", null, "Backup online"),
+      h("p", { class: "muted" }, "Guarde o progresso no servidor da apostila com um nome e uma chave e abra em qualquer aparelho. Tudo é cifrado aqui antes de sair: sem a chave, ninguém lê o save, nem o servidor. Se esquecer a chave, não há como recuperar."),
+      h("div", { class: "bk-flds" },
+        h("label", { class: "bk-fld" }, h("span", null, "Nome do save"), nameIn),
+        h("label", { class: "bk-fld" }, h("span", null, "Chave (mín. 6 caracteres)"), keyIn),
+        key2Row),
+      h("div", { class: "row-btns" }, saveBtn, impBtn),
+      status);
+  }
+  paint();
+  return sec;
+}
+
 /* ---------- início ---------- */
 function start() { route(); jgFeverPaint(); }
 const hot = window.claude && window.claude.hot;
