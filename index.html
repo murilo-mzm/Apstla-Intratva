@@ -2397,7 +2397,7 @@ function play(n, opts) {
     const firstTime = !prev.done;
     P.les[n] = { done: true, stars: Math.max(prev.stars || 0, stars), best: Math.max(prev.best || 0, acc), date: prev.date || today() };
     save();
-    jgEv("lesson", 1);
+    jgEv("lesson", 1); if (typeof onAuto === "function") onAuto();
     const bonus = 20 + (firstTime ? 10 : 0) + (stars === 3 ? 10 : 0);
     SFX.play("stamp", .15); SFX.play(stars === 3 ? "win" : "done", .45);
     addXP(bonus, bar.btn);
@@ -2847,6 +2847,7 @@ function qEnd(list, res, back) {
   const wrong = res.filter(r => !r.ok).map(r => r.q);
   if (res.length) SFX.play(pct >= 80 ? "win" : "done");
   if (pct >= 80 && res.length >= 5) burst();
+  if (res.length >= 20) if (typeof onAuto === "function") onAuto();
   mount(h("div", { class: "player" }, h("div", { class: "sheet done-card step" }, duckEl("done-duck"),
     h("p", { class: "eyebrow" }, back ? back.eyebrow : qEyebrow()),
     h("h1", null, pct >= 80 ? "Rodada excelente." : pct >= 60 ? "Boa rodada." : "Rodada concluída. Revise as erradas."),
@@ -4688,6 +4689,7 @@ function trEnd(S, cfg) {
   const ms = done.reduce((a, s) => a + s.ms, 0), wrong = done.filter(s => !s.ok).map(s => s.q), blank = S.length - done.length;
   if (done.length) SFX.play(pct >= 80 ? "win" : "done");
   if (pct >= 80 && done.length >= 5) burst();
+  if (done.length >= 20) if (typeof onAuto === "function") onAuto();
   const byA = {}; done.forEach(s => s.q._a.forEach(a => { const x = byA[a] || (byA[a] = { n: 0, ok: 0 }); x.n++; if (s.ok) x.ok++; }));
   const review = h("div", { class: "tr-review" }, S.map((s, j) => {
     const q = s.q, d = h("details", { class: "tr-rv " + (s.done ? (s.ok ? "ok" : "no") : "blank") },
@@ -5504,7 +5506,7 @@ function srReview() {
     useSubject(""); renderTop();
     bar.clear(); bar.set("Voltar ao menu", () => { location.hash = ""; });
     const pct = day.keys.length ? Math.round(day.ok / day.keys.length * 100) : 0;
-    SFX.play(pct >= 80 ? "win" : "done"); if (pct >= 80 && day.keys.length >= 5) burst();
+    SFX.play(pct >= 80 ? "win" : "done"); if (pct >= 80 && day.keys.length >= 5) burst(); if (day.keys.length >= 20) if (typeof onAuto === "function") onAuto();
     const chest = typeof jgChest === "function" && day.keys.length && !day.chest ? jgChest(2, "Baú da revisão", () => { day.chest = 1; srSave(); }) : null;
     stage.replaceChildren(h("div", { class: "sheet done-card step" }, duckEl("done-duck"),
       h("p", { class: "eyebrow" }, "Revisão do dia"),
@@ -6455,7 +6457,7 @@ function fcDeck() {
     card.focus({ preventScroll: true });
   }
   function end() {
-    SFX.play(bad.length ? "done" : "win", .1); if (!bad.length) burst();
+    SFX.play(bad.length ? "done" : "win", .1); if (!bad.length) burst(); if (ok + bad.length >= 20) if (typeof onAuto === "function") onAuto();
     body.replaceChildren(h("div", { class: "sheet done-card step" }, duckEl("done-duck"),
       h("h1", null, bad.length ? "Revisão feita." : "Sabia todos!"),
       h("div", { class: "tally" }, h("div", null, h("b", null, String(ok)), "sabia"), h("div", null, h("b", null, String(bad.length)), "errei"), h("div", null, h("b", null, String(fcStats().due)), "ainda para hoje")),
@@ -6938,7 +6940,7 @@ function cfgPage() {
   const resetBtn = h("button", { class: "btn ghost", type: "button" }, "Restaurar o padrão");
   resetBtn.addEventListener("click", () => {
     if (!resetArmed) { resetArmed = true; resetBtn.textContent = "Toque de novo para confirmar"; resetBtn.className = "btn warn"; setTimeout(() => { resetArmed = false; resetBtn.textContent = "Restaurar o padrão"; resetBtn.className = "btn ghost"; }, 4000); return; }
-    CFG = cfgClone(CFG_DEF); cfgSave(); cfgApply();
+    CFG = cfgClone(CFG_DEF); cfgSave(); cfgApply(); if (typeof onAutoSet === "function") onAutoSet(false);
     SFX.set(true); paintSnd();
     document.documentElement.dataset.theme = "light"; try { localStorage.setItem(THEME_KEY, "light"); } catch (e) {} paintThemeBtn(); paintThemeColor();
     if (typeof kbSetOn === "function") kbSetOn(true);
@@ -6990,6 +6992,7 @@ function cfgPage() {
       kbTop,
       cfgCard(CFG_ICO.data, "Dados",
         cfgRow("Backup do progresso", lastBackupText(), h("button", { class: "btn", type: "button", onclick: () => { location.hash = "backup"; } }, "Abrir")),
+        typeof onCfgRow === "function" ? onCfgRow() : null,
         cfgRow("Restaurar as configurações", "Volta tudo desta tela ao padrão. O progresso não é apagado.", resetBtn))));
 }
 
@@ -7103,7 +7106,7 @@ function runIntroBtns(n, fallback) {
    Vínculo do aparelho em localStorage "apostila.online" (fora do save e fora da nuvem do claude.ai).
    Sincronizar = mescla os dois lados com as regras da sincronização do claude.ai (fica o melhor de cada lição,
    questão, prova etc.) e grava o resultado nos dois: nada se perde, nem do aparelho nem do save. */
-const ON_URL = "".replace(/\/+$/, "");
+const ON_URL = "https://apostila-backup.murilomzm.workers.dev".replace(/\/+$/, "");
 const ON_K = "apostila.online", ON_PRE = "apostila.v1.", ON_APP = "apostila-online";
 const onHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 const onB64 = b => { const u = new Uint8Array(b); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
@@ -7178,12 +7181,16 @@ async function onSync(l, create, rec0, tries = 0) {
     try { res = await onReq(l, "PUT", Object.assign({ rev: rec ? rec.rev : 0 }, await onSeal(l, merged))); }
     catch (e) { if (e.code === 409 && tries < 2) return onSync(l, create, null, tries + 1); throw e; }
   }
-  let down = 0;
+  const keys = new Set();
   for (const [k, v] of Object.entries(merged)) if (v !== local[k]) {
-    try { localStorage.setItem(k, v); down++; } catch (e) { throw onErr("Sem espaço neste navegador para receber todo o progresso do save."); }
+    // se o aparelho gravou algo enquanto a rede respondia, junta de novo em vez de sobrescrever
+    const now = localStorage.getItem(k), out = now === local[k] || now == null ? v : SYNC.merge(k, now, v);
+    if (out === now) continue;
+    try { localStorage.setItem(k, out); keys.add(k); } catch (e) { throw onErr("Sem espaço neste navegador para receber todo o progresso do save."); }
   }
-  onSetLink({ name: l.name, id: l.id, k: l.k, rev: res.rev, t: Date.now() });
-  return { up, down, created: !rec };
+  const prev = onLink();
+  onSetLink({ name: l.name, id: l.id, k: l.k, rev: res.rev, t: Date.now(), auto: !!(prev && prev.id === l.id && prev.auto) });
+  return { up, down: keys.size, keys, created: !rec };
 }
 /* depois de gravar progresso novo, recarrega para todas as telas lerem do zero */
 function onReload(msg) { try { sessionStorage.setItem("apostila.onmsg", msg); } catch (e) {} location.reload(); }
@@ -7204,10 +7211,59 @@ async function onSyncNow(setMsg) {
   finally { ON_BUSY = false; }
 }
 
+/* ----- sincronização automática (opção nas Configurações; desligada por padrão; guardada no vínculo) -----
+   Roda em segundo plano depois de uma ação de peso: lição concluída, rodada de 20+ questões (matéria, Treino ou
+   Revisão do dia) ou revisão de 20+ flashcards. Sem recarregar a página: o que chega do save entra na memória
+   sem tirar o jogador da tela em que está. */
+let ON_PEND = false, ON_FAILED = false, ON_TIMER = 0;
+const onAutoOn = () => { const l = ON_URL && !window.claude && onLink(); return !!(l && l.auto); };
+function onAutoSet(v) { const l = onLink(); if (!l) return; l.auto = !!v; onSetLink(l); if (v) ON_FAILED = false; }
+function onAuto() {
+  if (!onAutoOn()) return;
+  clearTimeout(ON_TIMER);
+  ON_TIMER = setTimeout(onAutoRun, 1500);   // deixa a tela de fim, os sons e as últimas gravações acontecerem antes
+}
+async function onAutoRun() {
+  const l = onLink();
+  if (!l || !l.auto) return;
+  if (ON_BUSY) { ON_PEND = true; return; }
+  ON_BUSY = true;
+  try {
+    const r = await onSync(l, true);
+    ON_FAILED = false;
+    if (r.down) { onRefresh(r.keys); toast("Progresso de outro aparelho recebido pelo save online."); }
+  } catch (e) {
+    if (!ON_FAILED) { ON_FAILED = true; toast(e.code === "net" ? "Sincronização automática: sem conexão agora. Tento de novo na próxima lição ou rodada." : "Sincronização automática: " + e.message); }
+  } finally {
+    ON_BUSY = false;
+    if (ON_PEND) { ON_PEND = false; onAuto(); }
+  }
+}
+/* recarrega da memória o que mudou (como a sincronização do claude.ai), sem trocar de tela */
+function onRefresh(keys) {
+  let notes = false;
+  keys.forEach(k => { if (k.startsWith(ON_PRE + "notes.")) notes = true; });
+  if (notes) { NS = null; NSID = null; NPIN = null; NACT = null; Object.keys(FAVC).forEach(x => delete FAVC[x]); }
+  if (keys.has(TR_KEY)) TR = null;
+  if (keys.has(FC_KEY)) { FC = null; FCALL = null; }
+  if (keys.has(J3_KEY)) J3 = null;
+  if (keys.has(SR_KEY)) { SR = null; CARDS_ = null; }
+  if (keys.has(JG_KEY)) JG = null;
+  if (KEY && keys.has(KEY)) P = loadP(SID);
+  renderTop();
+}
+/* linha do cartão "Dados" das Configurações: só aparece com um save vinculado */
+function onCfgRow() {
+  const l = ON_URL && !window.claude && onLink();
+  if (!l) return null;
+  return cfgRow("Sincronização automática", `Sincroniza o save "${l.name}" sozinho ao terminar uma lição, uma rodada de 20 ou mais questões ou uma revisão de 20 ou mais flashcards.`,
+    cfgSwitch(!!l.auto, "Sincronização automática", v => { onAutoSet(v); SFX.play("toggle"); }));
+}
+
 /* ----- botão do Perfil (só aparece com um save vinculado) ----- */
 const ON_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H8a5 5 0 1 1 .9-9.92A6 6 0 0 1 20.5 11a4 4 0 0 1-3 8z"/><path d="M10 12.5a2.5 2.5 0 0 1 4.3-1.2l.7.7"/><path d="M15 10v2h-2"/><path d="M14 15.5a2.5 2.5 0 0 1-4.3 1.2l-.7-.7"/><path d="M9 18v-2h2"/></svg>';
 function onTile() {
-  const l = ON_URL && onLink();
+  const l = ON_URL && !window.claude && onLink();
   if (!l) return null;
   const t = gmTile({ cls: "t-on", ico: ON_ICO, title: "Sincronizar", sub: `Save "${l.name}" · ${onAgo(l.t)}`, on: () => onSyncNow(msg => { const s = t.querySelector("small"); if (s) s.textContent = `Save "${l.name}" · ${msg}`; }) });
   return t;
@@ -7216,6 +7272,8 @@ function onTile() {
 /* ----- seção da tela de Backup ----- */
 function onSection() {
   if (!ON_URL) return null;
+  if (window.claude) return h("section", { class: "sheet bk bk-on" }, h("h2", null, "Backup online"),   // o claude.ai bloqueia conexões externas
+    h("p", { class: "muted" }, "Pelo link do claude.ai, o backup online com nome e chave não funciona: o claude.ai não deixa a apostila falar com servidores de fora. Aqui, entrando na sua conta do claude.ai, o progresso já sincroniza sozinho entre aparelhos. Para usar o backup online, abra a apostila pela versão do GitHub ou pelo arquivo baixado."));
   const sec = h("section", { class: "sheet bk bk-on" });
   const status = h("div", { "aria-live": "polite" });
   const say = (kind, msg) => status.replaceChildren(msg ? h("div", { class: "bk-msg " + kind }, msg) : "");
@@ -7235,6 +7293,8 @@ function onSection() {
       sec.replaceChildren(h("h2", null, "Backup online"),
         h("p", null, "Este aparelho está vinculado ao save ", h("b", null, `"${l.name}"`), ". O botão Sincronizar (aqui e no Perfil) junta o progresso deste aparelho com o do save e deixa os dois iguais."),
         when,
+        h("p", { class: "muted" }, `Sincronização automática ${l.auto ? "ligada" : "desligada"}. `,
+          h("button", { class: "link", type: "button", onclick: () => { location.hash = "config"; } }, l.auto ? "Mudar nas Configurações" : "Ligar nas Configurações")),
         h("div", { class: "row-btns" },
           h("button", { class: "btn pri", type: "button", onclick: () => onSyncNow(m => { when.textContent = m; }) }, "Sincronizar agora"),
           h("button", { class: "btn", type: "button", onclick: () => { onSetLink(null); paint(); say("ok", "Aparelho desvinculado. O save continua no servidor; para vincular de novo, use o nome e a chave."); } }, "Desvincular este aparelho"),
